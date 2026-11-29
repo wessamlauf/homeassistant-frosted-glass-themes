@@ -228,6 +228,57 @@ Frosted Glass Dark Lite:
       background: var(--frosted-glass-control-surface);
     }
 
+    /* Opt-in utility classes. Add them with card_mod: { class: fg-center } */
+    :host(.fg-center) ha-card,
+    ha-card.fg-center {
+      text-align: center !important;
+    }
+    :host(.fg-center) :is(h1, h2, h3),
+    ha-card.fg-center :is(h1, h2, h3) {
+      text-align: center !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    :host(.fg-center-compact) ha-card,
+    ha-card.fg-center-compact {
+      text-align: center !important;
+    }
+    :host(.fg-center-compact) :is(h1, h2, h3),
+    ha-card.fg-center-compact :is(h1, h2, h3) {
+      text-align: center !important;
+      margin: 0 !important;
+    }
+    :host(.fg-transparent) {
+      --ha-card-background: transparent;
+    }
+    :host(.fg-transparent) ha-card,
+    ha-card.fg-transparent {
+      --ha-card-backdrop-filter: none;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    :host(.fg-transparent) ha-card::before,
+    ha-card.fg-transparent::before {
+      content: none !important;
+    }
+    :host(.fg-full-width) {
+      display: block !important;
+      width: 100% !important;
+    }
+    :host(.fg-full-width) ha-card,
+    ha-card.fg-full-width {
+      display: flex !important;
+      justify-content: center !important;
+      width: 100% !important;
+    }
+    :host(.fg-full-width) #graph,
+    ha-card.fg-full-width #graph {
+      display: flex !important;
+      justify-content: center !important;
+      width: 100% !important;
+    }
+
   # Global glass tokens are inherited by dialogs, sidebar and custom cards.
   ha-card-glass-tint: 'transparent'
   ha-card-glass-inset-shadow: '3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.30) inset, -2px -2px 0.5px -2px rgba(255, 255, 255, 0.20) inset, 0 0 8px 1px rgba(255, 255, 255, 0.06) inset, 0 0 2px 0 rgba(0, 0, 0, 0.18)'
