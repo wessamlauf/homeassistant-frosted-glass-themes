@@ -28,6 +28,7 @@ This theme brings a sophisticated "**Frosted Glass**" aesthetic to your dashboar
 - **Enhanced UX**: Designed to feel fluid, comfortable, and polished. 🖼️
 - **Lite Editions**: Optional no-blur builds for older or low-end devices. Cards keep transparent backgrounds and glass edges; popups stay opaque for readability. ⚡
 - **Home Assistant 2026.8 Ready**: Uses the current form, switch and border-radius theme tokens, with validated single-mode declarations.
+- **Utility Classes**: Opt-in `fg-*` classes for centered, transparent and full-width cards.
 - **Two Styling Engines**: Works with UIX and remains compatible with card-mod.
 - **Native Custom-Card Profiles**: Bubble Card, Navbar Card, stack-in-card, Mushroom, Simple Swipe Card and other common HACS cards inherit deliberate theme contracts instead of generic overrides.
 - **Want to Customize? (New!)**: Install Frosted Glass Theme Manager to choose your own color&background! 🎨
@@ -114,6 +115,26 @@ Full modern dialogs use Home Assistant's native surface variables directly, incl
 Settings, sidebar and topbar share the warm light palette (`254, 244, 242`) or the nearly black blue dark base (`2, 6, 11`, `#02060B`). Dark controls, menus, editor surfaces and tonal accents use the matching cool blue/slate palette.
 
 See [the source audit and regression checks](docs/compatibility-audit.md) for the reviewed versions, styling contracts and test scope.
+
+## 🧰 Utility classes
+
+Common one-off card styles are built in as opt-in classes, so a dashboard does not need to repeat the same `card_mod` CSS on every card. Add one or more classes to a card:
+
+```yaml
+type: markdown
+content: "# Welcome home"
+card_mod:
+  class: fg-center fg-transparent
+```
+
+| Class | Effect |
+| --- | --- |
+| `fg-center` | Centers the card text and `h1`–`h3` headings. |
+| `fg-center-compact` | Same as `fg-center`, and removes the heading margins. |
+| `fg-transparent` | Removes the glass background, border, shadow and blur, e.g. for a header or clock card that should sit directly on the wallpaper. |
+| `fg-full-width` | Stretches the card and a chart's `#graph` element to the full width, e.g. for ApexCharts. |
+
+The classes are plain static CSS in `card-mod-card`, so they add no template subscriptions, and they work in the Full and Lite variants.
 
 -----
 
