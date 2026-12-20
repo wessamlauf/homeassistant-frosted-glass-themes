@@ -241,6 +241,21 @@ Frosted Glass:
           content: none !important;
         }
 
+        /* HA 2026.11+ text fields (ha-input, e.g. search-card): the theme's
+           transparent idle line no longer applies, so drop the material
+           underline and give the field a rounded glass surface. */
+        ha-input::part(wa-base) {
+          background-color: var(--frosted-glass-control-surface);
+          border-radius: var(--ha-border-radius-lg);
+          transition: box-shadow var(--wa-transition-normal, 150ms) ease-in-out;
+        }
+        ha-input::part(wa-base)::after {
+          content: none;
+        }
+        ha-input:focus-within::part(wa-base) {
+          box-shadow: inset 0 0 0 1.5px var(--primary-color);
+        }
+
         .mdc-data-table {
           background: none !important;
         }
@@ -880,6 +895,21 @@ Frosted Glass:
         }
         ha-card[style*="background: transparent"]::before {
           content: none !important;
+        }
+
+        /* HA 2026.11+ text fields (ha-input, e.g. search-card): the theme's
+           transparent idle line no longer applies, so drop the material
+           underline and give the field a rounded glass surface. */
+        ha-input::part(wa-base) {
+          background-color: var(--frosted-glass-control-surface);
+          border-radius: var(--ha-border-radius-lg);
+          transition: box-shadow var(--wa-transition-normal, 150ms) ease-in-out;
+        }
+        ha-input::part(wa-base)::after {
+          content: none;
+        }
+        ha-input:focus-within::part(wa-base) {
+          box-shadow: inset 0 0 0 1.5px var(--primary-color);
         }
 
         .mdc-data-table {
